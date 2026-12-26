@@ -1,60 +1,53 @@
-# Proposition de Sujet — Modélisation SI : Plateforme Click & Collect « UM6SS Resto & Go »
+# UM6SS Resto & Go
 
-## 1. Intitulé du Projet
-**UM6SS Resto & Go** — Conception et modélisation d’un Système d’Information **Click & Collect** pour l’optimisation des flux et l’élimination des files d’attente dans un restaurant universitaire.
+Plateforme web **Click & Collect** pour optimiser la pause déjeuner au restaurant universitaire de l'**UM6SS Rabat** (*Université Mohammed VI des Sciences et de la Santé - École Supérieure Mohammed VI d'Ingénieurs en Sciences de la Santé, ESM6ISS*).
 
----
+> Ce projet ne se limite pas au module de modélisation des SI. Il s'agit avant tout d'un projet concret visant à renforcer nos compétences en conception de systèmes d'information, bases de données, cybersécurité, développement web, serveurs et hébergement.
 
-## 2. Contexte & Problématique
-Dans un campus hospitalo-universitaire tel que l’**UM6SS**, les étudiants (médecine, pharmacie, dentaire, sciences infirmières, ingénierie, internes et externes) disposent d’une pause méridienne très contrainte (**~60 minutes**) entre la fin des enseignements ou des stages cliniques (Hôpital Cheikh Khalifa / CHU) et la reprise des cours ou travaux pratiques à **13h30**.
+## Problématique et solution
 
-Le fonctionnement physique traditionnel du restaurant universitaire engendre plusieurs blocages critiques :
-- **Files d’attente de 35 à 45 minutes** au pic de fréquentation (12h15 – 13h15).
-- **Goulot d’étranglement en caisse** dû au choix des plats sur place et aux paiements physiques (espèces / TPE).
-- **Retards académiques et cliniques à 13h30**, ou repas sautés par manque de temps.
-- **Absence de prévisibilité pour la cuisine**, provoquant des ruptures de stock imprévues et du gaspillage alimentaire sur les invendus.
+Aux heures de pointe (12h15 - 13h15), le choix du plateau, le paiement et la remise se font tous au même moment au comptoir, ce qui génère de longues files d'attente et des retards à la reprise de 13h30.
 
----
+**UM6SS Resto & Go** sépare ces étapes :
+- **Côté étudiant** : consultation du menu et des stocks, panier, réservation d'un créneau horaire, paiement à l'avance via un portefeuille virtuel (Wallet), QR code unique et suivi en direct.
+- **Côté cuisine / administration** : écran cuisine temps réel (KDS) trié par créneau, validation rapide au comptoir par scan caméra du QR code (+ saisie manuelle de secours), gestion des plats et des stocks.
 
-## 3. Objectif & Solution Proposée
-L’objectif est de modéliser et concevoir une plateforme web **Click & Collect** permettant de **découpler** le moment du choix/paiement du moment du retrait physique du plateau repas :
+## Organisation du projet (8 chapitres)
 
-- **Précommande en ligne :** consultation du menu du jour et des disponibilités avant le passage au restaurant.
-- **Régulation par créneaux horaires :** réservation d’une tranche horaire à capacité maximale bornée (`max_capacity`), avec blocage automatique dès saturation pour lisser l’affluence.
-- **Paiement dématérialisé via Wallet virtuel :** portefeuille étudiant pré-alimenté avec débit instantané et contrôle strict du solde (zéro transaction au comptoir).
-- **Retrait express par QR Code :** génération d’un QR Code unique scanné au guichet dédié en **~15 secondes**.
-- **Tableau de bord Cuisine (KDS — Kitchen Display System) :** suivi en temps réel des commandes triées par créneau horaire pour préparer les plateaux à l’avance.
+1. Cadrage, enquête terrain et Cahier des Charges
+2. Modélisation SI (UML & Merise : cas d'utilisation, classes, séquences, états, MCD, dictionnaire des données, MLD en 3FN)
+3. Base de données et logique transactionnelle (`place_order`, `validate_qr_scan`, journal Wallet)
+4. Sécurité, authentification et Backend API
+5. Espace Étudiant (Click & Collect)
+6. Espace Cuisine et Administration (KDS, scanner QR, menu et stocks)
+7. Serveurs, hébergement, sauvegardes et tests (concurrence, sécurité, responsive)
+8. Bilan, évolutions v2 et soutenance
 
----
+## Sécurité, serveurs et hébergement
 
-## 4. Acteurs & Périmètre Fonctionnel
+- **Architecture envisagée** : serveur web/API (Vercel ou VPS Linux derrière Nginx en HTTPS/TLS), base PostgreSQL managée (Supabase), authentification et temps réel (WebSocket), stockage séparé pour les images, environnements séparés (`développement / test / production`).
+- **Mesures de sécurité** : HTTPS/TLS obligatoire, cookies de session sécurisés (`HttpOnly`, `Secure`, `SameSite`), contrôle d'accès serveur (middleware RBAC), isolation des données par ligne (RLS), protection anti-SQLi / XSS / clickjacking, CORS strict, rate limiting, recalcul des totaux côté serveur, verrouillage transactionnel (`SELECT FOR UPDATE`), jeton QR aléatoire (>= 16 octets) à usage unique et secrets (`service_role`) stockés uniquement côté serveur.
+- **Continuité** : sauvegardes automatiques avec test de restauration, suivi simple uptime/erreurs et retour arrière possible en cas d'incident.
 
-### Espace Étudiant (`student`)
-- Authentification et gestion du portefeuille virtuel (**Wallet** : consultation du solde et rechargement).
-- Consultation du menu du jour par catégorie (`plat`, `entree`, `dessert`, `boisson`) et gestion du panier selon les stocks disponibles.
-- Sélection obligatoire d’un créneau horaire disponible.
-- Paiement atomique avec génération du **QR Code** de retrait et suivi de l’état de la commande en temps réel (`pending` → `ready` → `completed`).
+## Choix techniques envisagés
 
-### Espace Cuisine / Administrateur (`admin`)
-- **Kitchen Display System (KDS) :** visualisation des commandes du jour triées par créneau horaire et mise à jour du statut de préparation.
-- **Scanner QR Code :** lecture au guichet pour valider la remise unique de la commande et la passer à l’état `completed`.
-- **Gestion du menu et des stocks :** ajout, modification, suppression de plats et activation/désactivation instantanée de la disponibilité.
+- **Architecture retenue pour le Cahier des Charges v1.0 et les diagrammes** : Next.js 14+ (App Router), TypeScript, Tailwind CSS, React Context, `qrcode.react`, `html5-qrcode`, Supabase (PostgreSQL, Auth, RLS, Realtime, Storage).
+- **Alternative évoquée en réunion (18/12)** : Python / Django + MySQL / MariaDB (choix définitif à confirmer en équipe).
 
----
+## Équipe et encadrement
 
-## 5. Modélisation du Système d’Information (SI)
-- **Modélisation UML :**
-  - Diagramme de cas d’utilisation (acteurs `Étudiant` et `Personnel Cuisine / Admin`).
-  - Diagramme de classes métier (`User`, `Meal`, `TimeSlot`, `Order`, `OrderItem`, `WalletTransaction` et énumérations associées).
-  - Diagrammes de séquence des processus critiques (passage de commande avec verrouillage transactionnel, suivi KDS et validation QR Code).
-  - Diagramme d’états-transitions du cycle de vie d’une commande.
-- **Modélisation des Données (Merise / Relationnel 3FN) :**
-  - Dictionnaire des données, Modèle Conceptuel de Données (MCD) et Modèle Logique de Données (MLD) normalisé en 3e Forme Normale.
-  - Modèle Physique de Données (PostgreSQL / Supabase) intégrant contraintes d’intégrité (`CHECK`), politiques de sécurité (`RLS`) et atomicité transactionnelle (`SELECT ... FOR UPDATE`).
+Projet réalisé en groupe par **8 étudiants** de l'UM6SS Rabat (ESM6ISS), sous la supervision d'**un encadrant académique** :
 
----
+- Oufkir
+- Doha
+- Yasmen
+- Sabrine
+- Safae
+- Insaf
+- Kaouthar
+- Arij
 
-## 6. Stack Technique Envisagée
-- **Frontend :** Next.js (App Router), TypeScript, Tailwind CSS
-- **Gestion d’état & QR Code :** Zustand, `qrcode.react`, `html5-qrcode`
-- **Backend & Base de données :** PostgreSQL / Supabase (Auth, RLS, RPC, Realtime)
+## État actuel
+
+- Cahier des Charges v1.0 rédigé (avec 6 diagrammes UML/MCD en annexe).
+- En cours : validation du cadrage, dictionnaire des données, MLD 3FN, durcissement SQL/sécurité et mise en place des modules.
