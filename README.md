@@ -2,7 +2,6 @@
 
 Plateforme web **Click & Collect** pour optimiser la pause déjeuner au restaurant universitaire de l'**UM6SS Rabat** (*Université Mohammed VI des Sciences et de la Santé - École Supérieure Mohammed VI d'Ingénieurs en Sciences de la Santé, ESM6ISS*).
 
-> Ce projet ne se limite pas au module de modélisation des SI. Il s'agit avant tout d'un projet concret visant à renforcer nos compétences en conception de systèmes d'information, bases de données, cybersécurité, développement web, serveurs et hébergement.
 
 ## Problématique et solution
 
@@ -34,18 +33,7 @@ Aux heures de pointe (12h15 - 13h15), le choix du plateau, le paiement et la rem
 - **Architecture retenue pour le Cahier des Charges v1.0 et les diagrammes** : Next.js 14+ (App Router), TypeScript, Tailwind CSS, React Context, `qrcode.react`, `html5-qrcode`, Supabase (PostgreSQL, Auth, RLS, Realtime, Storage).
 - **Alternative évoquée en réunion (18/12)** : Python / Django + MySQL / MariaDB (choix définitif à confirmer en équipe).
 
-## Équipe et encadrement
 
-Projet réalisé en groupe par **8 étudiants** de l'UM6SS Rabat (ESM6ISS), sous la supervision d'**un encadrant académique** :
-
-- Oufkir
-- Doha
-- Yasmen
-- Sabrine
-- Safae
-- Insaf
-- Kaouthar
-- Arij
 
 ## État actuel
 
