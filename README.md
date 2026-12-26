@@ -2,7 +2,6 @@
 
 Plateforme web **Click & Collect** pour optimiser la pause déjeuner au restaurant universitaire de l'**UM6SS Rabat** (*Université Mohammed VI des Sciences et de la Santé - École Supérieure Mohammed VI d'Ingénieurs en Sciences de la Santé, ESM6ISS*).
 
-
 ## Problématique et solution
 
 Aux heures de pointe (12h15 - 13h15), le choix du plateau, le paiement et la remise se font tous au même moment au comptoir, ce qui génère de longues files d'attente et des retards à la reprise de 13h30.
@@ -31,9 +30,7 @@ Aux heures de pointe (12h15 - 13h15), le choix du plateau, le paiement et la rem
 ## Choix techniques envisagés
 
 - **Architecture retenue pour le Cahier des Charges v1.0 et les diagrammes** : Next.js 14+ (App Router), TypeScript, Tailwind CSS, React Context, `qrcode.react`, `html5-qrcode`, Supabase (PostgreSQL, Auth, RLS, Realtime, Storage).
-- **Alternative évoquée en réunion (18/12)** : Python / Django + MySQL / MariaDB (choix définitif à confirmer en équipe).
-
-
+- **Alternative évoquée en réunion (18/12)** : Python / Django + MySQL / MariaDB (choix définitif à confirmer).
 
 ## État actuel
 
